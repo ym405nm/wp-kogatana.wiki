@@ -13,7 +13,7 @@
 * `id` bigint auto_increment primary
 * `src_ip` varchar(64) NOT_NULL
 * `url` varchar(1024) NOT_NULL
-* `postdata` longtext NULL
+* `content` longtext NULL
 * `status` int default=0,送信済み=1
 * `created` datetime NOT_NULL DEFAULT=CURRENT_TIMESTAMP
 
