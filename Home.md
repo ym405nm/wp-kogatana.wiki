@@ -20,7 +20,7 @@
 
 ## インストール
 
-![install](http://kogatana.ym405nm.info/install.png)
+![install](http://kogatana.ym405nm.info/install_02.png)
 
 ## フック（ログイン）
 
