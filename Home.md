@@ -33,3 +33,17 @@
 ## フック（スケジュール）
 
 ![cron](http://kogatana.ym405nm.info/cron.png)
+
+# 参考文献
+
+wp_authenticate
+https://codex.wordpress.org/Function_Reference/wp_authenticate
+
+WordPressでオリジナルのデータベース（テーブル）を作成する [プラグイン開発中級編]
+https://codex.wordpress.org/Function_Reference/wp_authenticate)
+
+定期的（１日おきに）に、自動で新しい記事を投稿する(wp_cron)
+http://www.paka3.net/wpplugin84/
+
+関数リファレンス/wp schedule event
+https://wpdocs.osdn.jp/%E9%96%A2%E6%95%B0%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9/wp_schedule_event
