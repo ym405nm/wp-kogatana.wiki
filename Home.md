@@ -1,50 +1,62 @@
-# このプラグインについて
+WordPress 脅威情報収集プラグイン「wp-kogatana」
+===============================================
 
-このプラグインはWordPressプラグインとして動作し、各サイトに入れると、攻撃情報を収集しサーバに送信するツールです。
+このアプリについて
+-------------------------
 
-# 機能概要
+WordPressに対する攻撃は日に日に増加しています。
 
-![ovewview](http://kogatana.ym405nm.info/overview.png)
+このプラグインでは、ご自身の WordPress に来る攻撃を収集して、
+日々の運営に備えるというものです。
 
-# DB設計
+また WordPress の情報共有サイト WP PORTAL と連携し、
+脅威情報と自身の使用しているテーマ・プラグインと比較することができます。
 
-## kogatana テーブル
+インストール方法
+------------------------
 
-* `id` bigint auto_increment primary
-* `src_ip` varchar(64) NOT_NULL
-* `url` varchar(1024) NOT_NULL
-* `content` longtext NULL
-* `status` int default=0,送信済み=1
-* `created` datetime NOT_NULL DEFAULT=CURRENT_TIMESTAMP
+こちらから ZIP ファイルをダウンロードしてください。
 
-# 機能
+https://github.com/ym405nm/wp-kogatana/releases/download/untagged-391c97239bb74262dfea/wp-kogatana.zip
 
-## インストール
+ZIP ファイルを WordPress にアップロードして、インストールします。
+インストール後はプラグイン設定画面から、本プラグインを有効化してください。
 
-![install](http://kogatana.ym405nm.info/install_02.png)
+管理画面のメニュー画面に「WP PORTAL」が追加されています。
 
-## フック（ログイン）
+バージョン管理
+-------------------------
 
-![login](http://kogatana.ym405nm.info/login.png)
+ご自身の WordPress で使用されているテーマ・プラグインが表示されています。
 
-## フック（テーマ/プラグイン）
+WordPress の公式リポジトリに登録されているプラグインやテーマは
+最新のバージョンかどうか確認することができます。
 
-![plugin](http://kogatana.ym405nm.info/plugin.png)
+また WP PORTAL の API キーを登録している場合は、
+過去に、WP PORTAL にログが記載されていないか確認することができます。
 
-## フック（スケジュール）
+ログ管理
+-------------------------
 
-![cron](http://kogatana.ym405nm.info/cron.png)
+ご自身の WordPress における攻撃ログを確認することができます。
 
-# 参考文献
 
-wp_authenticate
-https://codex.wordpress.org/Function_Reference/wp_authenticate
+設定
+--------------------------
 
-WordPressでオリジナルのデータベース（テーブル）を作成する [プラグイン開発中級編]
-https://codex.wordpress.org/Function_Reference/wp_authenticate)
+各種機能の設定ができます。
 
-定期的（１日おきに）に、自動で新しい記事を投稿する(wp_cron)
-http://www.paka3.net/wpplugin84/
+* **ログを WP PORTAL へ送信する** → ログをWP PORTALで送信します。データは匿名化されたのち分析され、今後の本プラグインの精度向上につながります。
 
-関数リファレンス/wp schedule event
-https://wpdocs.osdn.jp/%E9%96%A2%E6%95%B0%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9/wp_schedule_event
+* **ログイン試行で使用されたパスワードを保存する** → ログイン試行を記録する際、試行されたパスワードも表示されます。攻撃の動向を調べるのに使用できます。
+但し、ミスタイプなどのパスワードがそのまま表示される場合がありますので、通常運用される場合はチェックを外すことをお勧めします。
+
+* **不審なリクエスト受信時に Slack に投稿する** → Slack の Incoming Hook の URL を入力することにより、
+ご自身の Slack に投稿することができます。
+
+* **WP PORTALのAPIトークン** → WP PORTAL のログと比較することができます。
+API トークンを取得するには、WP PORTALにログインして、右上のアイコンをクリックし、「アプリ連携」メニューから取得してください。 
+ログイン・新規登録はこちら (https://wp-portal.net) 
+
+
+
